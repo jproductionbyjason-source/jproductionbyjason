@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JProduction Admin | Gallery Management</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* Admin Specific Overrides */
+        body {
+            background: #050505;
+        }
+
+        .admin-container {
+            padding-top: 120px;
+        }
+
+        .admin-card {
+            background: #111;
+            border: 1px solid #333;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .album-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .album-item:last-child {
+            border-bottom: none;
+        }
+
+        .drop-zone {
+            border: 2px dashed #d4af37;
+            padding: 40px;
+            text-align: center;
+            color: var(--gold-primary);
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .badge-gold {
+            background: var(--gold-primary);
+            color: #000;
+        }
+
+        .qr-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 20px;
+            display: none;
+            z-index: 2000;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">JPRODUCTION ADMIN</a>
+            <a href="index.html" class="btn-outline">Back to Site</a>
+        </div>
+    </nav>
+
+    <div class="container admin-container">
+        <div class="grid-2">
+            <!-- Create New Album -->
+            <div class="admin-card">
+                <h2 class="serif">Create New Album</h2>
+                <form id="albumForm" class="contact-form" style="margin-top: 20px;">
+                    <input type="text" id="albumTitle" placeholder="Client Name & Event" required>
+                    <small style="color: #888; display: block; margin-bottom: 10px;">Format: Client Name & Event —
+                        Cinematic Wedding by JProduction</small>
+                    <select id="albumCategory">
+                        <option>Weddings</option>
+                        <option>Bridal Shoots</option>
+                        <option>Groom Entry</option>
+                        <option>Event Highlights</option>
+                        <option>Decor & Venue</option>
+                        <option>Studio Photography</option>
+                    </select>
+                    <div class="drop-zone" id="dropZone">
+                        <i data-lucide="upload-cloud"></i>
+                        <p>Drag & Drop images or click to upload</p>
+                    </div>
+                    <div class="checkbox-group"
+                        style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px;">
+                        <input type="checkbox" id="allowDownload" checked>
+                        <label for="allowDownload">Allow client downloads</label>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Gallery</button>
+                </form>
+            </div>
+
+            <!-- Existing Albums -->
+            <div class="admin-card">
+                <h2 class="serif">Manage Galleries</h2>
+                <div id="albumList" style="margin-top: 20px;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="admin-card" style="grid-column: span 2;">
+                <h2 class="serif">Client Management</h2>
+                <div class="grid-2" style="margin-top: 20px; gap: 40px;">
+                    <form id="userForm" class="contact-form">
+                        <input type="text" id="clientName" placeholder="Client Name" required>
+                        <input type="email" id="clientEmail" placeholder="Client Email" required>
+                        <select id="linkAlbum" required>
+                            <option value="" disabled selected>Select Album to Link</option>
+                            <!-- Populated by JS -->
+                        </select>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="clientPass" placeholder="Password" readonly>
+                            <button type="button" onclick="genPass()" class="btn-outline"
+                                style="padding: 10px;">Gen</button>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Client Account</button>
+                    </form>
+
+                    <div id="userList">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; color: #ccc;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #333; text-align: left;">
+                                    <th style="padding: 10px;">Client</th>
+                                    <th style="padding: 10px;">Gallery</th>
+                                    <th style="padding: 10px;">Status</th>
+                                    <th style="padding: 10px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrModal" class="qr-modal">
+        <h3 style="color: #000; margin-bottom: 15px;">Gallery QR Code</h3>
+        <div id="qrcode"></div>
+        <button onclick="closeQR()" class="btn-primary" style="margin-top: 15px; width: 100%;">Close</button>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

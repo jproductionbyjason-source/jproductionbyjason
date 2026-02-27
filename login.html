@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login | JProduction</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        body {
+            background: #050505;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .login-card {
+            background: #111;
+            border: 1px solid #333;
+            padding: 50px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-logo {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--gold-primary);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            color: #fff;
+            font-family: var(--font-sans);
+            transition: var(--transition-smooth);
+        }
+
+        .login-input:focus {
+            border-color: var(--gold-primary);
+            outline: none;
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <a href="index.html" class="login-logo text-gold">JPRODUCTION</a>
+        <h2 class="serif" style="margin-bottom: 10px; color: #fff;">Client Access</h2>
+        <p style="color: #888; margin-bottom: 30px; font-size: 0.9rem;">Please enter your credentials to view your
+            private gallery.</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Email or Unique ID</label>
+                <input type="text" id="username" class="login-input" placeholder="Enter your ID" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="login-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Login to Gallery</button>
+            <div id="loginError" class="error-msg">Invalid credentials. Please try again.</div>
+        </form>
+
+        <div style="margin-top: 30px; border-top: 1px solid #222; padding-top: 20px;">
+            <p style="font-size: 0.8rem; color: #666;">Having trouble? Contact us via WhatsApp</p>
+            <a href="https://wa.me/923120456678" class="text-gold" style="font-size: 0.9rem;">03120456678</a>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
